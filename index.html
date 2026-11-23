@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="An offline interactive fiction framework for CCST9077. Placeholder story edition.">
+  <title>CCST9077</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/main.css">
+  <script defer src="src/ui-copy.js"></script>
+  <script defer src="src/story-data.js"></script>
+  <script defer src="src/story-validator.js"></script>
+  <script defer src="src/story-engine.js"></script>
+  <script defer src="src/storage.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-copy="skip"></a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><img src="assets/mark.svg" width="32" height="32" alt=""><span data-copy="brand"></span></div>
+      <span class="course" data-copy="course"></span>
+      <span class="offline-label"><span class="status-dot" aria-hidden="true"></span><span data-copy="offline"></span></span>
+    </header>
+    <main id="main">
+      <section id="start-screen" aria-labelledby="game-title" hidden>
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow" data-copy="heroLabel"></p>
+            <h1 id="game-title" tabindex="-1" data-copy="gameTitle"></h1>
+            <p class="hero-subtitle" data-copy="subtitle"></p>
+            <p class="introduction" data-copy="introduction"></p>
+            <div class="start-actions">
+              <button id="start-new" class="button primary" data-copy="start"></button>
+              <button id="continue" class="button secondary" data-copy="continue" disabled></button>
+            </div>
+            <p class="save-hint" id="resume-hint"></p>
+          </div>
+          <figure class="path-figure">
+            <span class="edition-badge" data-copy="edition"></span>
+            <img src="assets/paths.svg" width="520" height="400" alt="">
+            <figcaption><strong data-copy="diagramTitle"></strong><span data-copy="diagramCaption"></span></figcaption>
+          </figure>
+        </div>
+        <div class="feature-row">
+          <div><span class="feature-symbol" aria-hidden="true">⌁</span><h2 data-copy="featureBranch"></h2><p data-copy="featureBranchText"></p></div>
+          <div><span class="feature-symbol" aria-hidden="true">◎</span><h2 data-copy="featureState"></h2><p data-copy="featureStateText"></p></div>
+          <div><span class="feature-symbol" aria-hidden="true">◇</span><h2 data-copy="featureEnding"></h2><p data-copy="featureEndingText"></p></div>
+        </div>
+        <div class="start-notes">
+          <details class="how-panel"><summary data-copy="howTitle"></summary><p data-copy="howText"></p></details>
+          <div class="about-panel"><h2 data-copy="aboutTitle"></h2><p data-copy="aboutText"></p></div>
+        </div>
+      </section>
+      <section id="story-screen" aria-labelledby="scene-title" hidden>
+        <div class="reading-toolbar"><p class="eyebrow" data-copy="storyLabel"></p><div><button id="home" class="text-button" data-copy="home"></button><button id="restart" class="text-button" data-copy="restart"></button></div></div>
+        <div class="reading-layout">
+          <article id="scene-card" class="scene-card">
+            <div class="scene-meta"><span id="node-type" class="eyebrow"></span><span id="node-id"></span></div>
+            <h1 id="scene-title" tabindex="-1"></h1>
+            <div id="story-text" class="story-text"></div>
+            <div id="ending-label" class="ending-label" hidden></div>
+            <div id="choice-section"><h2 class="choice-heading" data-copy="choicesLabel"></h2><div id="choices" class="choices"></div></div>
+            <button id="play-again" class="button primary" data-copy="playAgain" hidden></button>
+            <p id="progress" class="progress"></p>
+          </article>
+          <aside class="session-panel"><details id="session-log" open><summary data-copy="logTitle"></summary><div class="log-content"><h2 data-copy="stateTitle"></h2><dl id="state-list"></dl><h2 data-copy="historyTitle"></h2><ol id="history-list"></ol><p id="history-empty" class="muted" data-copy="historyEmpty"></p></div></details></aside>
+        </div>
+      </section>
+      <section id="error-screen" class="error-card" hidden><h1 tabindex="-1" data-copy="validationTitle"></h1><p data-copy="validationText"></p><ul id="validation-errors"></ul></section>
+      <div id="status-message" class="notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+      <details id="author-warnings" class="author-warnings" hidden><summary data-copy="warningTitle"></summary><ul id="warning-list"></ul></details>
+      <nav id="save-controls" class="save-controls"><span class="save-tools-label" data-copy="saveTools"></span><button id="export-save" class="text-button" data-copy="export" disabled></button><button id="import-save" class="text-button" data-copy="import"></button><button id="clear-save" class="text-button" data-copy="clear" disabled></button><input id="import-file" type="file" accept=".json,application/json" hidden></nav>
+    </main>
+    <footer><span data-copy="footer"></span><span class="edition-footer" data-copy="edition"></span></footer>
+  </div>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><form method="dialog"><span class="eyebrow" data-copy="brand"></span><h2 id="confirm-title" data-copy="confirmTitle"></h2><p id="confirm-message"></p><div class="dialog-actions"><button class="button secondary" value="cancel" data-copy="cancel" autofocus></button><button class="button primary" value="confirm" data-copy="confirm"></button></div></form></dialog>
+  <dialog id="action-error" aria-labelledby="action-error-title"><h2 id="action-error-title" data-copy="failureTitle"></h2><p data-copy="failureText"></p><p id="action-error-message"></p><form method="dialog"><button class="button secondary" data-copy="close"></button></form></dialog>
+  <noscript>JavaScript is required. Enable it and open index.html again.</noscript>
+</body>
+</html>
