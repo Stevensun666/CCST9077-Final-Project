@@ -221,7 +221,7 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
     initialStage: {
       left: { character: 'you', expression: 'calm' },
       right: { character: 'einstein', expression: 'calm' },
-      activeSpeaker: 'right',
+      activeSpeaker: 'none',
     },
     blocks: [
       {
@@ -230,22 +230,20 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
         stage: { activeSpeaker: 'none' },
       },
       {
-        type: 'dialogue',
-        speaker: 'einstein',
-        expression: 'calm',
-        text: 'Help me build this new world, my child. I need a mind from the future.',
+        type: 'narration',
+        text: 'Einstein extends a hand toward you as the holographic cosmos turns smoothly behind him.',
         stage: { activeSpeaker: 'right' },
       },
       {
         type: 'thought',
-        text: 'Your resolve wavers. Standing beside one of the greatest physicists in history to architect a brand-new universe sounds infinitely more compelling than returning to an ordinary life as an undergraduate physics student.',
+        text: 'Your resolve wavers. You step closer to the console, drawn toward the promise of an orderly universe.',
         stage: { activeSpeaker: 'left' },
       },
     ],
     choices: [],
     autoNext: {
       targetNodeId: 'end-3-perfect',
-      label: 'Accept his offer',
+      label: 'Take Einstein’s hand',
     },
   },
 
@@ -256,12 +254,11 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
     title: 'Core Overload',
     type: 'scene',
     backdrop: 'central-deus',
-    transition: 'whiteout',
-    transitionSubtitle: 'CRITICAL CONTAINMENT FAILURE',
+    transition: 'shake',
     initialStage: {
       left: { character: 'you', expression: 'determined' },
-      right: { character: 'einstein', expression: 'worried' },
-      activeSpeaker: 'none',
+      right: { character: 'einstein', expression: 'manic' },
+      activeSpeaker: 'left',
     },
     blocks: [
       {
@@ -272,25 +269,22 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       {
         type: 'narration',
         text: 'Instead of powering down, the machine violently surges. Warning sirens shriek across the lab as the core spins wildly out of control.',
-        stage: { shake: true },
+        stage: {
+          shake: true,
+          right: { character: 'einstein', expression: 'worried' },
+          activeSpeaker: 'none',
+        },
       },
       {
-        type: 'dialogue',
-        speaker: 'einstein',
-        expression: 'worried',
-        text: 'What have you done?! You destroyed the containment regulators! Without them, the core will overload—everything will be annihilated!',
-        stage: { activeSpeaker: 'right' },
-      },
-      {
-        type: 'narration',
-        text: 'This manic scientist shows his fear for the first time. Before you can utter a single word, a blinding flash erupts from the console. In the next instant, sound, light, and matter vanish into absolute silence, as if the universe had never existed at all.',
-        stage: { left: null, right: null, activeSpeaker: 'none' },
+        type: 'system',
+        text: 'CRITICAL ALERT: DEUS containment regulators ruptured — core overload imminent.',
+        tone: 'warning',
       },
     ],
     choices: [],
     autoNext: {
       targetNodeId: 'end-4-zero',
-      label: 'Into absolute silence',
+      label: 'Brace for impact',
     },
   },
 };

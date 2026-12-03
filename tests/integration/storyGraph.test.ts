@@ -112,6 +112,20 @@ describe('STORY_DATA graph validation & end-to-end routes', () => {
     expect(report.valid).toBe(true);
   });
 
+  it('has complete final narrative copy on all 4 endings with no draft placeholders', () => {
+    for (const [endingId, meta] of Object.entries(STORY_DATA.endingsMeta)) {
+      expect(meta.isDraftPlaceholder).toBe(false);
+      const node = STORY_DATA.nodes[meta.nodeId];
+      expect(node).toBeDefined();
+      expect(node.endingId).toBe(endingId);
+      expect(node.isDraftPlaceholder).toBe(false);
+      expect(node.blocks.length).toBeGreaterThanOrEqual(4);
+      for (const block of node.blocks) {
+        expect(block.text).not.toContain('[DRAFT PLACEHOLDER]');
+      }
+    }
+  });
+
   it('routes to END 1 (Reality) via Choice 7A when both BOX_EVIDENCE and BELL_EVIDENCE are acquired', () => {
     const engine = playToFinalChapter({
       choice1: 'choice-1a',
