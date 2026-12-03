@@ -78,7 +78,7 @@ export function IllusionQuizGame({
           {activeReductions.length > 0 ? (
             activeReductions.map((flag) => {
               const itemId = isItemId(flag) ? flag : null;
-              const label = itemId ? items[itemId].shortLabel : flag;
+              const label = itemId ? items[itemId].shortLabel : 'Evidence';
               return (
                 <span key={flag} className="quiz-reduction-pill">
                   {itemId && renderItemIcon(itemId, 16)}

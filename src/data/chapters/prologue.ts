@@ -72,7 +72,7 @@ export const PROLOGUE_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'You have, at most, a few days, and a quantum mechanics course behind you.',
+        text: 'I have, at most, a few days and a quantum mechanics course behind me.',
         stage: {
           left: { character: 'you', expression: 'determined' },
           activeSpeaker: 'left',

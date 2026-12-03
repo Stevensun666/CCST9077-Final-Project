@@ -13,6 +13,7 @@ import {
 } from './audio/sfx';
 import { CharacterSprite, ItemIcon, StageBackdrop } from './assets/pixel';
 import { ItemAcquiredModal } from './components/ItemAcquiredModal';
+import { GameGuideModal } from './components/GameGuide';
 import { useBackgroundMusic } from './audio/useBackgroundMusic';
 import {
   BacklogModal,
@@ -144,6 +145,7 @@ export function App() {
   const [importError, setImportError] = useState<string | null>(null);
 
   const [backlogOpen, setBacklogOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [scienceNoteOpen, setScienceNoteOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [activeTransition, setActiveTransition] = useState<ActiveTransitionState | null>(null);
@@ -502,7 +504,7 @@ export function App() {
   const isEndingReached =
     isAtLastBlock && currentNode.type === 'ending' && Boolean(currentNode.endingId);
 
-  const anyModalOpen = backlogOpen || scienceNoteOpen || galleryOpen || activeTransition !== null || rewardQueue.length > 0;
+  const anyModalOpen = guideOpen || backlogOpen || scienceNoteOpen || galleryOpen || activeTransition !== null || rewardQueue.length > 0;
 
   return (
     <div className="vn-app-root">
@@ -526,6 +528,7 @@ export function App() {
             sceneTitle={currentNode.title}
             muted={muted}
             autosaveLabel={autosaveLabel}
+            onOpenGuide={() => setGuideOpen(true)}
             onOpenBacklog={() => {
               playClick();
               setBacklogOpen(true);
@@ -654,6 +657,8 @@ export function App() {
               setBacklogOpen(false);
             }}
           />
+
+          {guideOpen && <GameGuideModal onClose={() => setGuideOpen(false)} />}
 
           <ScienceNoteModal
             open={scienceNoteOpen && rewardQueue.length === 0 && activeTransition === null}

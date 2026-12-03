@@ -215,7 +215,7 @@ export const CHAPTER_3_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: "Acquired [CHSH Quantum Violation Log] (BELL_EVIDENCE). Experimental proof violating Bell's inequality.",
+        text: "Acquired [CHSH Quantum Violation Log]. Experimental proof violating Bell's inequality.",
         itemAcquired: 'BELL_EVIDENCE',
         tone: 'item',
       },

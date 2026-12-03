@@ -1,4 +1,5 @@
 import type { EndingMetadata } from '../types/story';
+import { EndingArtwork } from '../assets/pixel/EndingArtwork';
 
 export interface EndingPanelProps {
   endingMeta: EndingMetadata;
@@ -35,6 +36,7 @@ export function EndingPanel({
         END {endingMeta.number}: {endingMeta.title}
       </h2>
       <p className="ending-panel__subtitle">{endingMeta.subtitle}</p>
+      <EndingArtwork endingId={endingMeta.id} />
       <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
         {endingMeta.summary}
       </p>

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { CHARACTER_DISPLAY_NAMES } from '../types/story';
 import type { HistoryEntry } from '../types/story';
+import { historyText } from './historyText';
 
 export interface BacklogModalProps {
   open: boolean;
@@ -98,7 +99,7 @@ export function BacklogModal({ open, entries, onClose }: BacklogModalProps) {
                       className="backlog-entry__text"
                       style={entry.blockType === 'thought' ? { fontStyle: 'italic' } : undefined}
                     >
-                      {entry.text}
+                      {historyText(entry)}
                     </p>
                   </article>
                 );

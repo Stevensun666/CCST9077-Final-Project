@@ -30,7 +30,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: "I've got her code and she's got mine. If we can exchange them, we can leave the cell. Hold on—we share a stream of entangled photons. I have learned about quantum steering: when Alice measures her photon in the H/V or +/- basis, she instantaneously steers the conditional state of mine into that basis. If she switches bases to encode a message, maybe I can read it on my detector.",
+        text: "I've got her code and she's got mine. If we can exchange them, we can leave the cell. I remember that we share a stream of entangled photons. I have learned about quantum steering: when Alice measures her photon in the H/V or +/- basis, she instantaneously steers the conditional state of mine into that basis. If she switches bases to encode a message, maybe I can read it on my detector.",
         stage: { activeSpeaker: 'left' },
       },
     ],
@@ -98,7 +98,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: "Wait... Something is wrong. When Alice and I measure our photons in the same basis, our results are perfectly correlated, and her choice even steers the conditional state of my photon. But her measurement outcomes are completely random, and so are mine. Without knowing which basis she chose, my local results are always a 50/50 split. That is to say, I can't transmit information using this device!",
+        text: "I realize something is wrong. When Alice and I measure our photons in the same basis, our results are perfectly correlated, and her choice even steers the conditional state of my photon. But her measurement outcomes are completely random, and so are mine. Without knowing which basis she chose, my local results are always a 50/50 split. I can't transmit information using this device!",
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -158,7 +158,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: "That wasn't Alice—it was totally random noise.",
+        text: "I wasn't hearing Alice—it was totally random noise.",
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -240,7 +240,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: "Acquired [Alice's Cooperation] (ALICE_SUPPORT). Alice joins your side and reduces required answers in the Final Chapter Illusion Challenge by 1.",
+        text: "Acquired [Alice's Cooperation]. Alice joins your side and reduces required answers in the Final Chapter Illusion Challenge by 1.",
         itemAcquired: 'ALICE_SUPPORT',
         tone: 'item',
       },
@@ -484,7 +484,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'Local realism. Looks like that is the last challenge.',
+        text: 'I recognize the last challenge: local realism.',
         stage: { activeSpeaker: 'left' },
       },
       {

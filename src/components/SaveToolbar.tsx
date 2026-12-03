@@ -6,6 +6,7 @@ export interface SaveToolbarProps {
   muted: boolean;
   autosaveLabel?: string;
   onOpenBacklog: () => void;
+  onOpenGuide: () => void;
   onToggleMute: () => void;
   onExportSave: () => void;
   onImportSaveJson: (jsonText: string) => void;
@@ -25,6 +26,7 @@ export function SaveToolbar({
   muted,
   autosaveLabel = 'Autosaved',
   onOpenBacklog,
+  onOpenGuide,
   onToggleMute,
   onExportSave,
   onImportSaveJson,
@@ -67,6 +69,9 @@ export function SaveToolbar({
         </div>
 
         <div className="save-toolbar__actions">
+          <button type="button" className="retro-btn retro-btn--sm" onClick={onOpenGuide}>
+            Guide
+          </button>
           <button
             type="button"
             className="retro-btn retro-btn--sm"

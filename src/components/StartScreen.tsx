@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ENDING_IDS } from '../types/story';
 import type { EndingGalleryState, EndingId, EndingMetadata } from '../types/story';
+import { EndingArtwork } from '../assets/pixel/EndingArtwork';
+import { GameGuideModal } from './GameGuide';
 
 export interface EndingGalleryModalProps {
   open: boolean;
@@ -85,6 +87,7 @@ export function EndingGalleryModal({
                       )}
                     </div>
                   </div>
+                  {isUnlocked && <EndingArtwork endingId={endingId} />}
                   <p className="ending-gallery-item__summary">
                     {isUnlocked
                       ? `${meta.subtitle} — ${meta.summary}`
@@ -133,6 +136,8 @@ export function StartScreen({
 }: StartScreenProps) {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [confirmNewOpen, setConfirmNewOpen] = useState(false);
+  const [guideMode, setGuideMode] = useState<'start' | 'review' | null>(null);
+  const [guideSeen, setGuideSeen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const unlockedCount = ENDING_IDS.filter((id) => Boolean(gallery.unlocked[id])).length;
@@ -142,7 +147,11 @@ export function StartScreen({
       setConfirmNewOpen(true);
       return;
     }
-    onStartNew();
+    if (unlockedCount === 0 && !guideSeen) {
+      setGuideMode('start');
+    } else {
+      onStartNew();
+    }
   };
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -179,6 +188,17 @@ export function StartScreen({
               <strong>{savedChapterLabel}</strong>
             </span>
           )}
+        </div>
+
+        <div className="start-guide-card">
+          <div className="start-guide-card__icon" aria-hidden="true">?</div>
+          <div>
+            <p className="start-guide-card__eyebrow">FIRST TIME HERE?</p>
+            <h2>Learn how to play</h2>
+            <p>A hands-on guide to choices, evidence, puzzles, and saving your journey.</p>
+          </div>
+          <button type="button" className="retro-btn retro-btn--amber"
+            onClick={() => setGuideMode('review')}>Open Tutorial →</button>
         </div>
 
         <div className="start-actions">
@@ -241,6 +261,19 @@ export function StartScreen({
         gallery={gallery}
         onClose={() => setGalleryOpen(false)}
       />
+
+      {guideMode && (
+        <GameGuideModal
+          startingGame={guideMode === 'start'}
+          onClose={() => setGuideMode(null)}
+          onFinish={() => {
+            const shouldStart = guideMode === 'start';
+            setGuideMode(null);
+            setGuideSeen(true);
+            if (shouldStart) onStartNew();
+          }}
+        />
+      )}
 
       {confirmNewOpen && (
         <div

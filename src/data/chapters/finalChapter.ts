@@ -113,7 +113,7 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'Evidence presented: [Magic Box Trial Record] (BOX_EVIDENCE) + [CHSH Quantum Violation Log] (BELL_EVIDENCE).',
+        text: 'Evidence presented: [Magic Box Trial Record] + [CHSH Quantum Violation Log].',
         tone: 'item',
       },
     ],
@@ -155,7 +155,7 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'The realization hits you immediately: he is beyond persuasion. If you are going to stop him, you will have to do it by force.',
+        text: 'I realize immediately that he is beyond persuasion. If I am going to stop him, I will have to do it by force.',
         stage: {
           left: { character: 'you', expression: 'determined' },
           activeSpeaker: 'left',
@@ -196,7 +196,7 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'Illusion Challenge: Solve Einstein’s quantum riddles to break out (base requirement: 5/5; LAB_INFO and ALICE_SUPPORT each reduce the required score by 1).',
+        text: "Illusion Challenge: Solve Einstein’s quantum riddles to break out (base requirement: 5/5; the DEUS Calculation Ledger and Alice's Cooperation each reduce the required score by 1).",
         tone: 'info',
       },
     ],
@@ -236,7 +236,7 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'Your resolve wavers. You step closer to the console, drawn toward the promise of an orderly universe.',
+        text: 'I feel my resolve waver. I step closer to the console, drawn toward the promise of an orderly universe.',
         stage: { activeSpeaker: 'left' },
       },
     ],

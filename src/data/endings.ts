@@ -173,7 +173,7 @@ export const ENDING_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'Standing over one of the greatest minds in human history, the words catch in your throat. A heavy wave of guilt crashes over you, and you force yourself to look away, unable to meet the depth of those dying eyes.',
+        text: 'I stand over one of the greatest minds in human history, unable to find the words. I am overwhelmed by guilt and force myself to look away, unable to meet his dying eyes.',
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -268,7 +268,7 @@ export const ENDING_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'Standing beside one of the greatest physicists in history to architect a brand-new universe sounds infinitely more compelling than returning to an ordinary life as an undergraduate physics student.',
+        text: 'I would rather stand beside one of the greatest physicists in history and build a brand-new universe than return to my ordinary life as an undergraduate physics student.',
         stage: { activeSpeaker: 'left' },
       },
       {

@@ -58,7 +58,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: "You think of Professor Yang's voice. A qubit is not a coin that has been tossed and covered. It is something stranger. If you cannot show the difference, he has no reason to doubt that a deterministic universe is within reach.",
+        text: "I remember Professor Yang's voice. A qubit is not a coin that has been tossed and covered; it is something stranger. If I cannot show the difference, Einstein has no reason to doubt that a deterministic universe is within reach.",
         stage: {
           left: { character: 'you', expression: 'determined' },
           right: { character: 'einstein', expression: 'calm' },
@@ -119,7 +119,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'Too late, you understand: the superposition collapses the instant you look, so it tells you no more than the coin toss does.',
+        text: 'I understand too late: the superposition collapses the instant I look, so it tells me no more than the coin toss does.',
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -217,12 +217,12 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'A superposition is not a hidden coin, because ignorance cannot be rotated into certainty. Only a state that is genuinely, physically both could be turned so that all its randomness vanishes. The first boxes are not uncertain. They are prepared, in a way no ordinary probability can imitate.',
+        text: 'I realize a superposition is not a hidden coin, because ignorance cannot be rotated into certainty. Only a state that is genuinely, physically both could be turned so that all its randomness vanishes. I can see that the first boxes are prepared in a way no ordinary probability can imitate.',
         stage: { activeSpeaker: 'left' },
       },
       {
         type: 'system',
-        text: 'Acquired [Magic Box Trial Record] (BOX_EVIDENCE). Experimental proof separating quantum superposition from classical ignorance.',
+        text: 'Acquired [Magic Box Trial Record]. Experimental proof separating quantum superposition from classical ignorance.',
         itemAcquired: 'BOX_EVIDENCE',
         tone: 'item',
       },

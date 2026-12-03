@@ -33,6 +33,7 @@ const key = 'ccst9077-deus-1955-v2:progress';
       const snapshots = {};
       const rewards = [];
       const chapters = [];
+      const endings = [];
       const selections = ['choice-1b', 'choice-2b', 'choice-3', 'choice-4', 'choice-5b', 'choice-6b'];
       for (let step = 0; step < 40; step++) {
         const node = e.getCurrentNode();
@@ -53,7 +54,13 @@ const key = 'ccst9077-deus-1955-v2:progress';
         const next = e.getCurrentNode();
         if (next.transition === 'chapter-curtain') chapters.push({ save: before, title: next.chapterTitle, chapter: next.chapter });
       }
-      return { snapshots, rewards, chapters };
+      for (const id of ['end-1-reality', 'end-2-genius', 'end-3-perfect', 'end-4-zero']) {
+        const save = e.createSnapshot();
+        save.state.currentNodeId = id;
+        save.state.currentBlockIndex = STORY_DATA.nodes[id].blocks.length - 1;
+        endings.push({ id, save });
+      }
+      return { snapshots, rewards, chapters, endings };
     });
     async function load(save) {
       await page.evaluate(({ key, save }) => localStorage.setItem(key, JSON.stringify(save)), { key, save });
@@ -66,6 +73,27 @@ const key = 'ccst9077-deus-1955-v2:progress';
     }
     const getIndex = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)).state.currentBlockIndex, key);
     await page.getByRole('button', { name: 'Start New Game', exact: true }).click();
+    const tutorial = page.getByRole('dialog', { name: 'New Player Guide' });
+    await tutorial.waitFor();
+    assert.ok(await tutorial.getByText('Read the story').isVisible());
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'game-guide-title');
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await tutorial.getByRole('button', { name: 'Next Step →' }).evaluate(el => el === document.activeElement), true);
+    await tutorial.getByRole('button', { name: 'Try Next →' }).click();
+    assert.ok(await tutorial.getByText('I should find out what it does.').isVisible());
+    await tutorial.getByRole('button', { name: 'Next Step →' }).click();
+    await tutorial.getByRole('button', { name: 'Investigate the room' }).click();
+    assert.ok(await tutorial.getByText(/This example does not affect your game/).isVisible());
+    await tutorial.getByRole('button', { name: 'Next Step →' }).click();
+    assert.ok(await tutorial.getByText(/four key items/).isVisible());
+    await tutorial.getByRole('button', { name: 'Example item' }).click();
+    assert.ok(await tutorial.getByText(/inspecting an acquired item/).isVisible());
+    await tutorial.getByRole('button', { name: 'Next Step →' }).click();
+    assert.ok(await tutorial.getByText('Code lock').isVisible());
+    await tutorial.getByRole('button', { name: 'Next Step →' }).click();
+    assert.ok(await tutorial.getByText('Session Only').isVisible());
+    assert.ok(await tutorial.getByText(/Continue Saved Session/).first().isVisible());
+    await tutorial.getByRole('button', { name: 'Start Adventure →' }).click();
     await page.waitForTimeout(2100);
     assert.equal(await page.locator('dialog[open]').count(), 1, 'chapter must not auto-dismiss');
     await page.keyboard.down('q');
@@ -152,6 +180,16 @@ const key = 'ccst9077-deus-1955-v2:progress';
     assert.equal(await page.locator('dialog[open]').count(), 0, 'acknowledged science persists');
     console.log('PASS: three science illustrations and automatic popup persistence');
 
+    for (const ending of fixtures.endings) {
+      await load(ending.save);
+      const art = page.locator('.ending-panel .ending-art > svg');
+      assert.equal(await art.count(), 1);
+      assert.ok(await art.isVisible());
+      assert.ok((await page.locator('.ending-panel figcaption').innerText()).length > 20);
+      await art.screenshot({ path: `artifacts/${ending.id}.png` });
+    }
+    console.log('PASS: four ending illustrations and closing lines');
+
     await page.setViewportSize({ width: 390, height: 844 });
     await load(fixtures.chapters[0].save);
     await page.locator('.choice-panel button').last().click();
@@ -173,10 +211,41 @@ const key = 'ccst9077-deus-1955-v2:progress';
     assert.equal(await page.locator('dialog[open]').count(), 0);
     console.log('PASS: mobile chapter/science layouts and touch-style dismissal');
 
+    const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const mobilePage = await mobileContext.newPage();
+    await mobilePage.goto(base);
+    await mobilePage.getByRole('button', { name: 'Start New Game', exact: true }).click();
+    const mobileGuide = mobilePage.getByRole('dialog', { name: 'New Player Guide' });
+    for (let step = 0; step < 5; step++) {
+      const box = await mobileGuide.locator('.guide-modal').boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= 844);
+      assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      if (step < 4) await mobileGuide.getByRole('button', { name: 'Next Step →' }).click();
+    }
+    assert.ok(await mobileGuide.getByText('Session Only').isVisible());
+    await mobileGuide.getByRole('button', { name: 'Back to Title' }).click();
+    await mobilePage.getByRole('button', { name: 'Open Tutorial →' }).click();
+    for (let step = 0; step < 4; step++) {
+      await mobileGuide.getByRole('button', { name: 'Next Step →' }).click();
+    }
+    await mobileGuide.getByRole('button', { name: 'Done' }).click();
+    await mobilePage.getByRole('button', { name: 'Start New Game', exact: true }).click();
+    await mobilePage.locator('.chapter-cinematic[open]').waitFor();
+    await mobileContext.close();
+    const skipContext = await browser.newContext();
+    const skipPage = await skipContext.newPage();
+    await skipPage.goto(base);
+    await skipPage.getByRole('button', { name: 'Start New Game', exact: true }).click();
+    await skipPage.getByRole('button', { name: 'Skip & Start' }).click();
+    await skipPage.locator('.chapter-cinematic[open]').waitFor();
+    await skipContext.close();
+    console.log('PASS: mobile tutorial, review before starting, return to title, and skip');
+
     const offline = await context.newPage();
     await offline.goto(pathToFileURL(path.resolve('dist-offline/index.html')).href);
     await context.setOffline(true);
     await offline.getByRole('button', { name: 'Start New Game', exact: true }).click();
+    await offline.getByRole('button', { name: 'Skip & Start' }).click();
     await offline.waitForTimeout(2000);
     assert.equal(await offline.locator('.chapter-cinematic[open]').count(), 1);
     assert.ok(await offline.evaluate(() => window.__audio.at(-1).currentTime > 0), 'embedded music plays offline');
