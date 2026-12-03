@@ -196,7 +196,7 @@ export const PROLOGUE_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'Acquired [DEUS Calculation Ledger] (LAB_INFO). Reduces required correct answers in the Final Chapter Illusion Challenge by 1.',
+        text: 'Acquired [DEUS Calculation Ledger]. Reduces required correct answers in the Final Chapter Illusion Challenge by 1.',
         itemAcquired: 'LAB_INFO',
         tone: 'item',
       },

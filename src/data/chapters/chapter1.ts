@@ -131,7 +131,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'No evidence gained. Direct measurement collapsed the superposition (BOX_EVIDENCE remains false).',
+        text: 'No evidence gained. Direct measurement collapsed the superposition.',
         tone: 'warning',
       },
       {
@@ -333,7 +333,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: "You gained Einstein's brief trust, but left the table with no scientific evidence (BOX_EVIDENCE remains false).",
+        text: "You gained Einstein's brief trust, but left the table with no scientific evidence.",
         tone: 'info',
       },
       {

@@ -168,7 +168,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'You escaped without Alice (ALICE_SUPPORT remains false).',
+        text: 'You escaped without Alice, She cannot be able to help you in the future.',
         tone: 'warning',
       },
     ],
@@ -321,7 +321,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'You escaped alone (ALICE_SUPPORT remains false).',
+        text: 'You escaped alone.',
         tone: 'warning',
       },
     ],

@@ -150,7 +150,7 @@ export const CHAPTER_3_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'No Bell violation demonstrated (BELL_EVIDENCE remains false).',
+        text: 'No Bell violation demonstrated.',
         tone: 'warning',
       },
     ],
@@ -288,7 +288,7 @@ export const CHAPTER_3_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'CHSH experiment skipped (BELL_EVIDENCE remains false).',
+        text: 'CHSH experiment skipped.',
         tone: 'warning',
       },
     ],
