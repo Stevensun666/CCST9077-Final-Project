@@ -11,6 +11,10 @@ export interface SaveToolbarProps {
   onImportSaveJson: (jsonText: string) => void;
   onGoHome: () => void;
   onRestart: () => void;
+  musicVolume: number;
+  onMusicVolumeChange: (volume: number) => void;
+  musicStatus: 'ready' | 'playing' | 'blocked' | 'error';
+  onRetryMusic: () => void;
 }
 
 type ConfirmAction = 'restart' | 'home' | null;
@@ -26,6 +30,10 @@ export function SaveToolbar({
   onImportSaveJson,
   onGoHome,
   onRestart,
+  musicVolume,
+  onMusicVolumeChange,
+  musicStatus,
+  onRetryMusic,
 }: SaveToolbarProps) {
   const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -73,8 +81,19 @@ export function SaveToolbar({
             onClick={onToggleMute}
             aria-pressed={muted}
           >
-            {muted ? 'SFX: Muted' : 'SFX: On'}
+            {muted ? 'Sound: Muted' : 'Sound: On'}
           </button>
+
+          <label className="music-volume" title="Cornfield Chase · Michael Forster">
+            Music
+            <input type="range" min="0" max="1" step="0.05" value={musicVolume}
+              aria-label="Background music volume" onChange={e => onMusicVolumeChange(Number(e.target.value))} />
+          </label>
+          {(musicStatus === 'blocked' || musicStatus === 'error') && (
+            <button type="button" className="retro-btn retro-btn--sm" onClick={onRetryMusic}>
+              {musicStatus === 'blocked' ? 'Play music' : 'Music unavailable · Retry'}
+            </button>
+          )}
 
           <button
             type="button"

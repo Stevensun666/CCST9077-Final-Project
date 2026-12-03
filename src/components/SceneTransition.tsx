@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import type { TransitionType } from '../types/story';
+import { ChapterArtwork } from '../assets/pixel/ChapterArtwork';
+import { CinematicModal } from './CinematicModal';
 
 export interface SceneTransitionProps {
   transition: TransitionType;
@@ -42,6 +44,9 @@ export function SceneTransition({
 
     completedRef.current = false;
 
+    // Chapter paintings wait indefinitely for a fresh player input.
+    if (transition === 'chapter-curtain') return;
+
     if (transition === 'none') {
       finishOnce();
       return;
@@ -73,6 +78,17 @@ export function SceneTransition({
 
   if (!active || transition === 'none') {
     return null;
+  }
+
+  if (transition === 'chapter-curtain') {
+    return (
+      <CinematicModal titleId="chapter-transition-title" onContinue={finishOnce} className="chapter-cinematic">
+        <span className="cinematic-eyebrow">DEUS // 1955 · {title}</span>
+        <ChapterArtwork chapter={title ?? ''} />
+        <h2 id="chapter-transition-title">{subtitle ?? title}</h2>
+        <p className="cinematic-caption">A new chapter in the quantum world</p>
+      </CinematicModal>
+    );
   }
 
   return (

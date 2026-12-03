@@ -12,6 +12,8 @@ import {
   toggleMute,
 } from './audio/sfx';
 import { CharacterSprite, ItemIcon, StageBackdrop } from './assets/pixel';
+import { ItemAcquiredModal } from './components/ItemAcquiredModal';
+import { useBackgroundMusic } from './audio/useBackgroundMusic';
 import {
   BacklogModal,
   ChoicePanel,
@@ -86,7 +88,7 @@ function buildTransitionBanner(node: SceneNode): { title?: string; subtitle?: st
   const type = node.transition ?? 'none';
   if (type === 'chapter-curtain') {
     const title = node.chapter;
-    const subtitle = node.transitionSubtitle ?? node.chapterTitle ?? node.title;
+    const subtitle = node.chapterTitle ?? node.transitionSubtitle ?? node.title;
     return { title, subtitle: subtitle !== title ? subtitle : undefined };
   }
   if (type === 'time-warp' || type === 'dimension-warp' || type === 'whiteout') {
@@ -137,6 +139,7 @@ export function App() {
   );
   const [gallery, setGallery] = useState<EndingGalleryState>(() => loadEndingGallery());
   const [muted, setMuted] = useState<boolean>(() => isMuted());
+  const music = useBackgroundMusic(muted, screen === 'play');
   const [autosaveLabel, setAutosaveLabel] = useState<string>('Autosaved');
   const [importError, setImportError] = useState<string | null>(null);
 
@@ -145,6 +148,19 @@ export function App() {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [activeTransition, setActiveTransition] = useState<ActiveTransitionState | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [rewardQueue, setRewardQueue] = useState<ItemId[]>([]);
+  const presentedItems = useRef(new Set<ItemId>());
+
+  const queueRewards = useCallback((blocks: readonly StoryBlock[]) => {
+    const items: ItemId[] = [];
+    for (const block of blocks) {
+      if (block.type === 'system' && block.itemAcquired && !presentedItems.current.has(block.itemAcquired)) {
+        presentedItems.current.add(block.itemAcquired);
+        items.push(block.itemAcquired);
+      }
+    }
+    if (items.length) setRewardQueue(queue => [...queue, ...items]);
+  }, []);
 
   const transitionSeqRef = useRef(0);
   const toastTimerRef = useRef<number | null>(null);
@@ -212,6 +228,10 @@ export function App() {
   const isAtLastBlock = engine.isAtLastBlock();
   const evaluatedChoices = engine.getEvaluatedChoices();
 
+  useEffect(() => {
+    if (screen === 'play' && currentBlock) queueRewards([currentBlock]);
+  }, [screen, currentBlock, queueRewards]);
+
   const attachedScienceNote = useMemo(() => {
     if (!currentNode.scienceNoteId) return null;
     return STORY_DATA.scienceNotes[currentNode.scienceNoteId] ?? null;
@@ -222,6 +242,7 @@ export function App() {
     if (
       screen !== 'play' ||
       activeTransition !== null ||
+      rewardQueue.length > 0 ||
       !isAtLastBlock ||
       !attachedScienceNote ||
       !currentNode.autoPopupScienceNote
@@ -230,13 +251,12 @@ export function App() {
     }
 
     if (!gameState.seenScienceNoteIds.includes(attachedScienceNote.id)) {
-      engineRef.current!.markScienceNoteSeen(attachedScienceNote.id);
-      syncAndPersist();
       setScienceNoteOpen(true);
     }
   }, [
     screen,
     activeTransition,
+    rewardQueue.length,
     isAtLastBlock,
     attachedScienceNote,
     currentNode.autoPopupScienceNote,
@@ -251,6 +271,9 @@ export function App() {
   }, [savedSnapshot]);
 
   const handleStartNew = useCallback(() => {
+    music.start();
+    presentedItems.current.clear();
+    setRewardQueue([]);
     playChoice();
     const eng = engineRef.current!;
     eng.restart();
@@ -262,13 +285,15 @@ export function App() {
     syncAndPersist();
     setScreen('play');
     triggerNodeEntryEffects(nextNode);
-  }, [syncAndPersist, triggerNodeEntryEffects]);
+  }, [syncAndPersist, triggerNodeEntryEffects, music.start]);
 
   const handleContinue = useCallback(() => {
     if (!savedSnapshot) return;
     try {
       const eng = engineRef.current!;
       eng.restoreSnapshot(savedSnapshot);
+      music.start();
+      setRewardQueue([]);
       playClick();
       setImportError(null);
       setBacklogOpen(false);
@@ -283,7 +308,7 @@ export function App() {
       setImportError(message);
       showToast('error', message);
     }
-  }, [savedSnapshot, showToast]);
+  }, [savedSnapshot, showToast, music.start]);
 
   const handleAdvanceBlock = useCallback(() => {
     const eng = engineRef.current!;
@@ -300,6 +325,7 @@ export function App() {
     const startIdx = eng.getState().currentBlockIndex;
     eng.skipToEndOfNode();
     const skippedBlocks = node.blocks.slice(startIdx + 1);
+    queueRewards(skippedBlocks);
     const acquiredItem = skippedBlocks.some(
       (b) => b.type === 'system' && Boolean(b.itemAcquired),
     );
@@ -309,7 +335,7 @@ export function App() {
       playClick();
     }
     syncAndPersist();
-  }, [syncAndPersist]);
+  }, [syncAndPersist, queueRewards]);
 
   const handleChoose = useCallback(
     (choiceId: string) => {
@@ -368,9 +394,10 @@ export function App() {
     const nextMuted = toggleMute();
     setMuted(nextMuted);
     if (!nextMuted) {
+      music.start();
       playClick();
     }
-  }, []);
+  }, [music.start]);
 
   const handleExportSave = useCallback(() => {
     try {
@@ -401,6 +428,9 @@ export function App() {
         const snapshot = parseImportedSnapshotJson(jsonText);
         const eng = engineRef.current!;
         eng.restoreSnapshot(snapshot);
+        music.start();
+        presentedItems.current.clear();
+        setRewardQueue([]);
         syncAndPersist();
         setImportError(null);
         setBacklogOpen(false);
@@ -418,7 +448,7 @@ export function App() {
         showToast('error', message);
       }
     },
-    [syncAndPersist, showToast],
+    [syncAndPersist, showToast, music.start],
   );
 
   const handleGoHome = useCallback(() => {
@@ -426,6 +456,7 @@ export function App() {
     setBacklogOpen(false);
     setScienceNoteOpen(false);
     setActiveTransition(null);
+    setRewardQueue([]);
     setScreen('start');
   }, []);
 
@@ -471,7 +502,7 @@ export function App() {
   const isEndingReached =
     isAtLastBlock && currentNode.type === 'ending' && Boolean(currentNode.endingId);
 
-  const anyModalOpen = backlogOpen || scienceNoteOpen || galleryOpen || activeTransition !== null;
+  const anyModalOpen = backlogOpen || scienceNoteOpen || galleryOpen || activeTransition !== null || rewardQueue.length > 0;
 
   return (
     <div className="vn-app-root">
@@ -504,6 +535,10 @@ export function App() {
             onImportSaveJson={handleImportSaveJson}
             onGoHome={handleGoHome}
             onRestart={handleRestart}
+            musicVolume={music.volume}
+            onMusicVolumeChange={music.setVolume}
+            musicStatus={music.status}
+            onRetryMusic={music.start}
           />
 
           <InventoryBar
@@ -621,13 +656,22 @@ export function App() {
           />
 
           <ScienceNoteModal
-            open={scienceNoteOpen}
+            open={scienceNoteOpen && rewardQueue.length === 0 && activeTransition === null}
             note={attachedScienceNote}
             onClose={() => {
               playClick();
+              if (attachedScienceNote) {
+                engineRef.current!.markScienceNoteSeen(attachedScienceNote.id);
+                syncAndPersist();
+              }
               setScienceNoteOpen(false);
             }}
           />
+
+          {rewardQueue[0] && activeTransition === null && (
+            <ItemAcquiredModal key={rewardQueue[0]} item={STORY_DATA.items[rewardQueue[0]]}
+              onContinue={() => setRewardQueue(queue => queue.slice(1))} />
+          )}
 
           <EndingGalleryModal
             open={galleryOpen}
