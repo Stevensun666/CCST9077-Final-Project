@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "validate": "vitest run tests/integration/storyGraph.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

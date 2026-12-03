@@ -1870,6 +1870,59 @@ button:focus-visible,
 }
 
 /* ==========================================================================
+   Non-Blocking Status Toast
+   ========================================================================== */
+
+.vn-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  max-width: min(420px, calc(100vw - 2rem));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-pixel);
+  border: 1px solid var(--border-cyan);
+  background: rgba(16, 21, 33, 0.96);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-panel);
+  font-size: 0.85rem;
+}
+
+.vn-toast--success {
+  border-color: rgba(74, 222, 128, 0.55);
+  color: var(--emerald);
+}
+
+.vn-toast--error {
+  border-color: rgba(255, 92, 119, 0.6);
+  color: var(--crimson);
+}
+
+.vn-toast--info {
+  border-color: var(--border-cyan);
+  color: var(--cyan);
+}
+
+.vn-toast__dismiss {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pixel);
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  opacity: 0.85;
+}
+
+.vn-toast__dismiss:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
    Reduced Motion Accessibility
    ========================================================================== */
 
