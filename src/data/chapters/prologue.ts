@@ -72,7 +72,7 @@ export const PROLOGUE_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'I have, at most, a few days and a quantum mechanics course behind me.',
+        text: 'I have, at most, a few days, and a quantum mechanics course behind me.',
         stage: {
           left: { character: 'you', expression: 'determined' },
           activeSpeaker: 'left',
@@ -147,8 +147,18 @@ export const PROLOGUE_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'calm',
-        text: 'Measurement. Everyone wants to talk about measurement, and no one wants to talk about what is there before it.',
+        text: 'Measurement.',
         stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'narration',
+        text: 'He says it almost to himself.',
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'calm',
+        text: 'Everyone wants to talk about measurement, and no one wants to talk about what is there before it.',
       },
       {
         type: 'narration',
@@ -213,7 +223,7 @@ export const PROLOGUE_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'alice',
         expression: 'worried',
-        text: 'Not here. He is awake. He is always awake.',
+        text: 'Not here. He is awake. He is always awake. Are you here to visit Professor Einstein? I can lead you to his lab.',
         stage: { activeSpeaker: 'right' },
       },
     ],
@@ -269,7 +279,7 @@ export const PROLOGUE_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'alice',
         expression: 'determined',
-        text: 'No. Do not tell me. Walk with me. I have watched him destroy every notebook he fills. I have wanted to tell someone for months.',
+        text: 'No. Do not tell me. Walk with me to see Professor Einstein. I have watched him destroy every notebook he fills. I have wanted to tell someone for months.',
         stage: {
           right: { character: 'alice', expression: 'determined' },
           activeSpeaker: 'right',

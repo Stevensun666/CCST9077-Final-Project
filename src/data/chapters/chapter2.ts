@@ -18,19 +18,19 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
     blocks: [
       {
         type: 'narration',
-        text: 'A locked basement cell with a heavy steel door equipped with a four-digit password lock; old cast-iron heating pipes run along the far wall.',
+        text: 'You are in a locked basement cell with a heavy steel door equipped with a four-digit password lock. Old cast-iron heating pipes run along the far wall.',
       },
       {
         type: 'narration',
-        text: "An optical bench generates pairs of entangled photons, transmitting one photon to a detector in your room and the other to Alice's room.",
+        text: "An optical bench generates pairs of entangled photons, sending one photon to the detector in your room and the other to Alice's room.",
       },
       {
         type: 'narration',
-        text: 'A tag reads "ALICE\'S CELL – 1935" beside a handwritten note from Einstein: Alice\'s door password is on your desk; and yours is on hers. Good luck.',
+        text: 'You find a tag bearing the words "ALICE\'S CELL – 1935" and a handwritten note from Einstein. The note says: Alice\'s door password is on your desk, and yours is on hers. Good luck.',
       },
       {
         type: 'thought',
-        text: "I've got her code and she's got mine. If we can exchange them, we can leave the cell. I remember that we share a stream of entangled photons. I have learned about quantum steering: when Alice measures her photon in the H/V or +/- basis, she instantaneously steers the conditional state of mine into that basis. If she switches bases to encode a message, maybe I can read it on my detector.",
+        text: "I've got her code and she's got mine. If we can exchange them, we can leave the cell. Hold on – we share a stream of entangled photons. I have learned about quantum steering: when Alice measures her photon in the H/V or +/- basis, she instantaneously steers the conditional state of mine into that basis. If she switches bases to encode a message, maybe I can read it on my detector.",
         stage: { activeSpeaker: 'left' },
       },
     ],
@@ -59,7 +59,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
     blocks: [
       {
         type: 'narration',
-        text: 'You power on the detector, and entangled photons start to arrive. There are two measurement settings: H/V and +/-. The detector can transform outcomes into 0 or 1 and try to translate them into text.',
+        text: 'You power on the detector, and entangled photons start to arrive. There are two measurement settings: H/V and +/-. Then the detector can represent outcomes as 0 or 1 and try to translate them into text.',
       },
     ],
     choices: [
@@ -98,7 +98,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: "I realize something is wrong. When Alice and I measure our photons in the same basis, our results are perfectly correlated, and her choice even steers the conditional state of my photon. But her measurement outcomes are completely random, and so are mine. Without knowing which basis she chose, my local results are always a 50/50 split. I can't transmit information using this device!",
+        text: "Wait... Something is wrong. When Alice and I measure our photons in the same basis, our results are perfectly correlated, and her choice even steers the conditional state of my photon. But her measurement outcomes are completely random, and so are mine. Without knowing which basis she chose, my local results are always a 50/50 split. That is to say, I can't transmit information using this device!",
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -158,7 +158,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: "I wasn't hearing Alice—it was totally random noise.",
+        text: "That wasn't Alice—it was totally random noise.",
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -168,7 +168,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'system',
-        text: 'You escaped without Alice, She cannot be able to help you in the future.',
+        text: "You escaped without Alice. She won't be able to help you later.",
         tone: 'warning',
       },
     ],
@@ -308,8 +308,13 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
     blocks: [
       {
         type: 'narration',
-        text: 'Another heavy shake... You realize that there is no time left to find Alice. If DEUS finishes charging, none of us will survive anyway. You have to stop Einstein by yourself now.',
+        text: 'Another heavy shake...',
         stage: { shake: true },
+      },
+      {
+        type: 'thought',
+        text: 'There is no time left to find Alice. If DEUS finishes charging, none of us will survive anyway. I have to stop Einstein by myself now.',
+        stage: { activeSpeaker: 'left' },
       },
       {
         type: 'narration',
@@ -484,7 +489,7 @@ export const CHAPTER_2_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'I recognize the last challenge: local realism.',
+        text: 'Local realism. Looks like that is the last challenge.',
         stage: { activeSpeaker: 'left' },
       },
       {

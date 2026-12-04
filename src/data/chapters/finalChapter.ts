@@ -37,14 +37,31 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'Einstein seems to dismiss your rage, gesturing toward the primary display of DEUS. Inside the screen spins a mini but fully deterministic simulation of the universe.',
+        text: 'You demand loudly, with your voice full of anger.',
+        stage: { activeSpeaker: 'left' },
+      },
+      {
+        type: 'narration',
+        text: 'Einstein seems to dismiss your rage.',
         stage: { activeSpeaker: 'right' },
       },
       {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'manic',
-        text: 'Before you create new things, the old must be swept away. Look closely. In my world, from the first instant of the Big Bang, every outcome has been fixed. From the quantum leap of a single electron to the decrees of world leaders, nothing can deviate from its certain fortune trajectory. This—a universe governed by absolute order—is what reality was always meant to be.',
+        text: 'Before you create new things, the old must be swept away.',
+        stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'narration',
+        text: 'He gestures toward the primary display of DEUS. On the screen there spins a miniature but fully deterministic simulation of the universe.',
+        stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'manic',
+        text: 'Look closely. In my world, from the first instant of the Big Bang, every outcome has been fixed. From the quantum leap of a single electron to the decrees of world leaders, nothing can deviate from its predetermined course. This—a universe governed by absolute order—is what reality was always meant to be.',
       },
       {
         type: 'narration',
@@ -109,7 +126,7 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'You step forward and present the scientific evidence of quantum randomness you gathered earlier.',
+        text: 'You step forward and present the scientific evidence of Quantum Randomness you gathered earlier.',
       },
       {
         type: 'system',
@@ -140,7 +157,7 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
     blocks: [
       {
         type: 'narration',
-        text: 'Standing before one of the greatest scientists in human history, you make every effort to search for scientific evidence that can present quantum randomness in your mind. But you fail completely. You realize you have no concrete proof to back your claims—nothing to demonstrate that quantum randomness actually exists.',
+        text: 'Standing before one of the greatest scientists in human history, you make every effort to search your mind for scientific evidence that demonstrates quantum randomness. But you cannot assemble enough evidence to convince him. You realize that without both the box experiment and the Bell experiment, your case is incomplete.',
       },
       {
         type: 'narration',
@@ -151,11 +168,11 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'manic',
-        text: 'You claim to come from the future, yet you offer nothing about the advanced theory from the future. It’s impossible to convince me to stop all this by only talking about empty discourse. Do you truly believe you can overturn the foundations of physics—and stop me—with mere words?',
+        text: 'You claim to come from the future, yet you cannot present a complete case for your theory. It’s impossible to convince me to stop all this with an incomplete argument. Do you truly believe you can overturn the foundations of physics—and stop me—with mere words?',
       },
       {
         type: 'thought',
-        text: 'I realize immediately that he is beyond persuasion. If I am going to stop him, I will have to do it by force.',
+        text: 'The realization hits me immediately: he is beyond persuasion. If I am going to stop him, I will have to do it by force.',
         stage: {
           left: { character: 'you', expression: 'determined' },
           activeSpeaker: 'left',
@@ -205,9 +222,36 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       baseRequired: 5,
       reductionFlags: ['LAB_INFO', 'ALICE_SUPPORT'],
       passTargetNodeId: 'end-2-genius',
-      failTargetNodeId: 'end-3-perfect',
+      failTargetNodeId: 'ch-final-quiz-fail',
     },
     choices: [],
+  },
+
+  'ch-final-quiz-fail': {
+    id: 'ch-final-quiz-fail',
+    chapter: 'Final Chapter',
+    chapterTitle: 'Genesis',
+    title: 'Trapped Beyond the Lab',
+    type: 'scene',
+    backdrop: 'illusion',
+    transition: 'crossfade',
+    initialStage: {
+      left: { character: 'you', expression: 'worried' },
+      right: null,
+      activeSpeaker: 'none',
+    },
+    blocks: [
+      {
+        type: 'narration',
+        text: 'You fail to break the illusion in time. Trapped beyond the laboratory, you can do nothing as DEUS completes its work.',
+        stage: { activeSpeaker: 'none' },
+      },
+    ],
+    choices: [],
+    autoNext: {
+      targetNodeId: 'end-3-perfect',
+      label: 'Watch DEUS complete its work',
+    },
   },
 
   'ch-final-side': {
@@ -231,13 +275,25 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'Einstein extends a hand toward you as the holographic cosmos turns smoothly behind him.',
+        text: 'Einstein extends a hand toward you.',
+        stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'calm',
+        text: 'Help me build this new world, my child. I need a mind from the future.',
         stage: { activeSpeaker: 'right' },
       },
       {
         type: 'thought',
-        text: 'I feel my resolve waver. I step closer to the console, drawn toward the promise of an orderly universe.',
+        text: "My resolve wavers. Standing beside one of the greatest physicists in history to architect a brand-new universe sounds infinitely more compelling than returning to an ordinary life as an undergraduate physics student. Honestly, it means the ruin of the old world; however, with a mind as brilliant as Einstein’s, creating a truly perfect world doesn't seem entirely out of reach.",
         stage: { activeSpeaker: 'left' },
+      },
+      {
+        type: 'narration',
+        text: 'You make your final decision. You stand beside Einstein, committed to helping him build his new world.',
+        stage: { activeSpeaker: 'none' },
       },
     ],
     choices: [],
@@ -263,7 +319,7 @@ export const FINAL_CHAPTER_NODES: Record<string, SceneNode> = {
     blocks: [
       {
         type: 'narration',
-        text: 'Watching Einstein stepping further into obsession, you realize there is no time left to talk. You rush forward and slam your weight into DEUS, smashing through its primary control shell.',
+        text: 'Watching Einstein sink deeper into obsession, you realize there is no time left to talk. You rush forward and slam your weight into DEUS, smashing through its primary control shell.',
         stage: { shake: true },
       },
       {

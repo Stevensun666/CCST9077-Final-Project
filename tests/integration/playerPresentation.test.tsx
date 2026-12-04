@@ -26,13 +26,20 @@ describe('player-facing presentation', () => {
     expect(gallery).toContain('Reality remains uncertain');
   });
 
-  it('keeps thoughts in first person and internal flag names out of story text', () => {
+  it('keeps thoughts in first-person or inner-monologue voice and internal flag names out of story text', () => {
+    const allThoughts: string[] = [];
     for (const node of Object.values(STORY_DATA.nodes)) {
       const thoughts = node.blocks.filter(block => block.type === 'thought');
       expect(thoughts.length).toBeLessThanOrEqual(1);
       for (const block of node.blocks) {
         for (const flag of FLAG_KEYS) expect(block.text).not.toContain(flag);
-        if (block.type === 'thought') expect(block.text).toMatch(/^I(?:\b|')/);
+        expect(block.text).not.toMatch(/[\u200B-\u200D\uFEFF]/);
+        if (block.type === 'thought') {
+          allThoughts.push(block.text);
+          expect(block.text.trim().length).toBeGreaterThan(0);
+          expect(block.text).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+          expect(block.text).not.toMatch(/^["“].*["”]$/);
+        }
       }
       for (const choice of node.choices) {
         for (const flag of FLAG_KEYS) {
@@ -42,6 +49,8 @@ describe('player-facing presentation', () => {
         }
       }
     }
+    expect(allThoughts.length).toBeGreaterThan(0);
+    expect(allThoughts.some(text => /\b(I|me|my|mine|myself|we|us|our)\b/.test(text))).toBe(true);
   });
 
   it('updates legacy backlog thoughts and hides saved internal flag names', () => {

@@ -202,7 +202,11 @@ describe('STORY_DATA graph validation & end-to-end routes', () => {
       expect(req0.reductions).toEqual([]);
     }
     engine0.completeMinigame({ passed: false, summary: '4/5 correct (needed 5)' });
+    expect(engine0.getCurrentNode().id).toBe('ch-final-quiz-fail');
+    engine0.skipToEndOfNode();
+    engine0.advanceAutoNext();
     expect(engine0.getCurrentNode().id).toBe('end-3-perfect');
+    expect(engine0.getCurrentNode().endingId).toBe('end-3-perfect');
     expect(engine0.getState().unlockedEndings).toContain('end-3-perfect');
 
     // 1 reduction item (LAB_INFO only) -> required 4/5

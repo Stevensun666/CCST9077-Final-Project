@@ -27,7 +27,7 @@ export const ENDINGS_META: Record<EndingId, EndingMetadata> = {
     title: 'The Perfect Universe',
     subtitle: 'A Deterministic Dawn',
     summary:
-      'DEUS completes its deterministic cosmos. Choosing to stand beside Einstein—or failing to escape his illusion—lets a world of absolute order overwrite reality.',
+      'DEUS completes its rewrite, replacing the old universe with a deterministic world where every event is fixed—whether you chose to stand beside Einstein or failed to escape his illusion in time.',
     nodeId: 'end-3-perfect',
     isDraftPlaceholder: false,
   },
@@ -65,7 +65,7 @@ export const ENDING_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'you',
         expression: 'determined',
-        text: "Professor Einstein, look at this. In the future, we proved that quantum indeterminacy is a part of nature’s fundamental rules. What you are doing right now isn't the pursuit of truth—it is an escape. After everything you have dedicated your life to, have you forgotten why you turned to science in the first place? Whether the universe is probabilistic or deterministic, human lives will remain nearly the same. All you are doing is forcing your own philosophical conviction onto billions of people. Is that truly the duty of a scientist?",
+        text: "Professor Einstein, look at this. In the future, we proved that quantum indeterminacy is a part of nature’s fundamental rules. What you are doing right now isn't the pursuit of truth—it is an escape. After dedicating all your life to science, have you forgotten why you turned to science in the first place? Whether the universe is probabilistic or deterministic, human lives will remain nearly the same. All you are doing is forcing your own philosophical conviction onto billions of people. Is that truly the duty of a scientist?",
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -77,7 +77,20 @@ export const ENDING_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'weary',
-        text: 'You are right. The purpose of science is to understand reality as it is, not to rewrite it to suit our prejudices. On this point, you win.',
+        text: 'You are right.',
+        stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'narration',
+        text: 'The manic fire gradually fades, replaced by quiet exhaustion.',
+        stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'weary',
+        text: 'The purpose of science is to understand reality as it is, not to rewrite it to suit our prejudices. On this point, you win.',
+        stage: { activeSpeaker: 'right' },
       },
       {
         type: 'narration',
@@ -91,11 +104,23 @@ export const ENDING_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'calm',
-        text: 'It is time to say goodbye, my young friend. I only hope that in your era, they do not remember me as a madman who tried to destroy the world.',
+        text: 'It is time to say goodbye, my young friend.',
         stage: {
           right: { character: 'einstein', expression: 'calm' },
           activeSpeaker: 'right',
         },
+      },
+      {
+        type: 'narration',
+        text: 'A faint, wry smile touches his lips.',
+        stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'calm',
+        text: 'I only hope that in your era, they do not remember me as a madman who tried to destroy the world.',
+        stage: { activeSpeaker: 'right' },
       },
       {
         type: 'dialogue',
@@ -123,7 +148,7 @@ export const ENDING_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'You blink against the kind-hearted classmate and manage a faint smile.',
+        text: 'You blink at the kind-hearted classmate and manage a faint smile.',
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -168,12 +193,12 @@ export const ENDING_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'You won, though it feels anything but a victory. As DEUS powers down, the light slowly fades from his eyes.',
+        text: 'You have won, though it feels anything but a victory. As DEUS powers down, the light slowly fades from his eyes.',
         stage: { activeSpeaker: 'none' },
       },
       {
         type: 'thought',
-        text: 'I stand over one of the greatest minds in human history, unable to find the words. I am overwhelmed by guilt and force myself to look away, unable to meet his dying eyes.',
+        text: 'As I stand over one of the greatest minds in human history, the words catch in my throat. A heavy wave of guilt crashes over me, and I force myself to look away, unable to look into those dying eyes.',
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -184,18 +209,25 @@ export const ENDING_NODES: Record<string, SceneNode> = {
         stage: { activeSpeaker: 'right' },
       },
       {
-        type: 'narration',
-        text: 'A faint, wry smile touches his lips.',
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'calm',
+        text: 'It is time to say goodbye, my young friend.',
         stage: {
           right: { character: 'einstein', expression: 'calm' },
           activeSpeaker: 'right',
         },
       },
       {
+        type: 'narration',
+        text: 'A faint, wry smile touches his lips.',
+        stage: { activeSpeaker: 'right' },
+      },
+      {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'calm',
-        text: 'It is time to say goodbye, my young friend. I only hope that in your era, they do not remember me as a madman who tried to destroy the world.',
+        text: 'I only hope that in your era, they do not remember me as a madman who tried to destroy the world.',
         stage: { activeSpeaker: 'right' },
       },
       {
@@ -227,7 +259,7 @@ export const ENDING_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'You blink against the kind-hearted classmate and manage a faint smile.',
+        text: 'You blink at the kind-hearted classmate and manage a faint smile.',
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -254,31 +286,27 @@ export const ENDING_NODES: Record<string, SceneNode> = {
     transition: 'dimension-warp',
     transitionSubtitle: 'Deterministic World Compiled',
     initialStage: {
-      left: { character: 'you', expression: 'calm' },
-      right: { character: 'einstein', expression: 'calm' },
-      activeSpeaker: 'right',
+      left: null,
+      right: null,
+      activeSpeaker: 'none',
     },
     blocks: [
       {
-        type: 'dialogue',
-        speaker: 'einstein',
-        expression: 'calm',
-        text: 'Help me build this new world, my child. I need a mind from the future.',
-        stage: { activeSpeaker: 'right' },
-      },
-      {
-        type: 'thought',
-        text: 'I would rather stand beside one of the greatest physicists in history and build a brand-new universe than return to my ordinary life as an undergraduate physics student.',
-        stage: { activeSpeaker: 'left' },
+        type: 'narration',
+        text: 'DEUS completes the rewrite.',
+        stage: { left: null, right: null, activeSpeaker: 'none' },
       },
       {
         type: 'narration',
-        text: "You make up your final decision—help Einstein build his new world. Honestly, it means the ruin of the old world; however, with a mind as brilliant as Einstein’s, creating a truly perfect world doesn't seem entirely out of reach.",
-        stage: { activeSpeaker: 'none' },
+        text: 'The old universe, with every life and memory it holds, disappears.',
       },
       {
         type: 'narration',
-        text: 'Inside DEUS, every probabilistic branch collapses into a single unbreakable trajectory. The trembling ceases, and a flawless, deterministic universe dawns around you.',
+        text: 'In its place, a new universe unfolds, every event fixed from its first instant.',
+      },
+      {
+        type: 'narration',
+        text: 'God no longer plays dice.',
       },
     ],
     choices: [],
@@ -306,13 +334,20 @@ export const ENDING_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'worried',
-        text: 'What have you done?! You destroyed the containment regulators! Without them, the core will overload—everything will be annihilated!',
+        text: 'What have you done?!',
         stage: { shake: true, activeSpeaker: 'right' },
       },
       {
         type: 'narration',
         text: 'This manic scientist shows his fear for the first time.',
         stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'worried',
+        text: 'You destroyed the containment regulators! Without them, the core will overload—everything will be annihilated!',
+        stage: { shake: true, activeSpeaker: 'right' },
       },
       {
         type: 'narration',

@@ -42,7 +42,7 @@ export const CHAPTER_3_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'You propose the CHSH Game: two isolated experimental stations will randomly and independently receive either Question 1 or Question 2; they should return one of two answers without communicating with each other. When both get Question 1, their answers must be different. In every other case, their answers must be the same.',
+        text: 'You propose the CHSH Game: Two isolated experimental stations will randomly and independently receive either Question 1 or Question 2; they should return one of two answers without communicating with each other. When both get Question 1, their answers must be different. In every other case, their answers must be the same.',
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -66,7 +66,7 @@ export const CHAPTER_3_NODES: Record<string, SceneNode> = {
       },
       {
         id: 'choice-6b',
-        text: 'Use quantum entanglement with suitable settings of measurement.',
+        text: 'Use quantum entanglement with suitable measurement settings.',
         subtitle: 'Share entangled photon pairs with optimal measurement angles',
         targetNodeId: 'ch3-6b-quantum',
         effects: [{ flag: 'BELL_EVIDENCE', value: true }],
@@ -129,7 +129,7 @@ export const CHAPTER_3_NODES: Record<string, SceneNode> = {
     blocks: [
       {
         type: 'narration',
-        text: 'It turns out that the percentage of winning after numerous trials stabilizes at about 75%, a number which is the maximum theoretically possible for any local realistic strategy.',
+        text: 'It turns out that the winning percentage after numerous trials stabilizes at about 75%, a number which is the maximum theoretically possible for any local realistic strategy.',
         stage: { activeSpeaker: 'none' },
       },
       {
@@ -272,7 +272,7 @@ export const CHAPTER_3_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'you',
         expression: 'determined',
-        text: 'There is no time for the game. Thousands of millions of lives are at stake.',
+        text: 'There is no time for the game. Billions of lives are at stake.',
         stage: { activeSpeaker: 'left' },
       },
       {

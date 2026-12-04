@@ -25,8 +25,18 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'calm',
-        text: 'Magic Boxes. These contain particles prepared in a certain state, one that quantum theory calls a superposition, a qubit that is, supposedly, neither zero nor one until you look.',
+        text: 'Magic Boxes.',
         stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'narration',
+        text: 'He says it without looking up. He taps the first set.',
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'calm',
+        text: 'These contain particles prepared in a certain state, one that quantum theory calls a superposition, a qubit that is, supposedly, neither zero nor one until you look.',
       },
       {
         type: 'narration',
@@ -36,7 +46,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'calm',
-        text: 'These contain particles that I prepared by a coin toss. Each is either zero or one, fifty percent each, and I simply do not know which.',
+        text: 'These contain particles that I prepared by a coin toss. Each is either zero or one, with equal probability, and I simply do not know which.',
       },
       {
         type: 'narration',
@@ -126,8 +136,18 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'calm',
-        text: 'There. You see? Chance, and ignorance, and nothing more. Your quantum mechanics is a very elegant way of not knowing.',
+        text: 'There. You see? Chance, and ignorance, and nothing more.',
         stage: { activeSpeaker: 'right' },
+      },
+      {
+        type: 'narration',
+        text: 'He scoops the boxes into a drawer.',
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'calm',
+        text: 'Your quantum mechanics is a very elegant way of not knowing.',
       },
       {
         type: 'system',
@@ -146,11 +166,21 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'manic',
-        text: 'Eleven weeks, and no one has asked about my theory. Only about my purpose. You came to stop it.',
+        text: 'Eleven weeks, and no one has asked about my theory. Only about my purpose.',
       },
       {
         type: 'narration',
-        text: 'His calm frightens you. He presses a button. Guards seize you both and drag Alice away. You are locked in a windowless concrete cell, and somewhere above you, DEUS begins to hum.',
+        text: 'His calm frightens you.',
+      },
+      {
+        type: 'dialogue',
+        speaker: 'einstein',
+        expression: 'manic',
+        text: 'You came to stop it.',
+      },
+      {
+        type: 'narration',
+        text: 'He presses a button. Guards seize you both and drag Alice away. You are locked in a windowless concrete cell, and somewhere above you, DEUS begins to hum.',
         stage: {
           shake: true,
           left: { character: 'you', expression: 'worried' },
@@ -208,7 +238,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'You turn the brass dial through the exact sequence Lecture 2 taught you, a quiet, deliberate operation that does not look at the qubit but turns it. You perform it on the first set, then the second, and then you open the lids.',
+        text: "You turn the brass dial through the exact sequence that Prof Yang's lecture taught you, a quiet, deliberate operation that does not look at the qubit but turns it. You perform it on the first set, then the second, and then you open the lids.",
         stage: { activeSpeaker: 'none' },
       },
       {
@@ -217,7 +247,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'thought',
-        text: 'I realize a superposition is not a hidden coin, because ignorance cannot be rotated into certainty. Only a state that is genuinely, physically both could be turned so that all its randomness vanishes. I can see that the first boxes are prepared in a way no ordinary probability can imitate.',
+        text: 'A superposition is not a hidden coin, because ignorance cannot be rotated into certainty. Only a state that is genuinely, physically both could be turned so that all its randomness vanishes. The first boxes are not uncertain. They are prepared, in a way no ordinary probability can imitate.',
         stage: { activeSpeaker: 'left' },
       },
       {
@@ -242,7 +272,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
       },
       {
         type: 'narration',
-        text: 'You repeat the test, and the same pattern returns.',
+        text: 'He says it at last, very quietly. You repeat the test, and the same pattern returns.',
         stage: { activeSpeaker: 'none' },
       },
       {
@@ -264,7 +294,7 @@ export const CHAPTER_1_NODES: Record<string, SceneNode> = {
         type: 'dialogue',
         speaker: 'einstein',
         expression: 'manic',
-        text: 'Eleven weeks, and today two visitors ask nothing about my work and everything about its purpose. You did not come to study my theory. You came to stop it.',
+        text: 'Eleven weeks, and today one mysterious visitor asks nothing about my work and everything about its purpose. You did not come to study my theory. You came to stop it.',
       },
       {
         type: 'dialogue',
